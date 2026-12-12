@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Grimy Rooms</title>
+  <script type="module" crossorigin src="./assets/index-CcfWpkMP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DO3zqJOa.css">
+</head>
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+
+    <div id="ui-layer">
+      <!-- Normal Play HUD -->
+      <header id="hud-top" class="hud-top">
+        <div class="pill">
+          <strong id="room-title">Grimy Pad</strong>
+          <span class="divider">•</span>
+          <span>Tier <span id="tier-label">1</span></span>
+          <span class="divider">•</span>
+          <span>👥 <span id="online-count">1</span></span>
+        </div>
+
+        <div class="hud-actions">
+          <div class="pill coins">🪙 <span id="coin-count">200</span></div>
+          <button id="btn-rooms" class="hud-btn" type="button">Rooms</button>
+          <button id="btn-home" class="hud-btn success hidden" type="button">My Room</button>
+          <button id="btn-edit" class="hud-btn" type="button">Customize</button>
+          <button id="btn-mod" class="hud-btn" type="button">Settings</button>
+          <button id="btn-fullscreen" class="hud-btn" type="button">Fullscreen</button>
+        </div>
+      </header>
+
+      <!-- Open-Room Arrange Bar -->
+      <header id="arrange-bar" class="arrange-bar hidden">
+        <div class="arrange-left">
+          <button id="btn-open-catalog" class="hud-btn send-btn" type="button">+ Catalog</button>
+          <span id="arrange-hint" class="arrange-hint">Drag any prop to move it</span>
+        </div>
+
+        <div class="arrange-actions">
+          <button id="btn-flip-prop" class="hud-btn" type="button" disabled>Flip</button>
+          <button id="btn-delete-prop" class="hud-btn danger" type="button" disabled>Delete</button>
+          <button id="btn-done-arrange" class="hud-btn success" type="button">Done</button>
+        </div>
+      </header>
+
+      <section id="chat-panel" class="chat-panel">
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <input id="chat-input" type="text" maxlength="120" placeholder="Tap to chat..." />
+          <button type="submit" class="hud-btn send-btn">Send</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Customize Room Modal -->
+    <div id="editor-modal" class="modal-backdrop hidden">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Customize Room</h2>
+            <span class="pill coins">🪙 <span id="editor-coin-count">200</span></span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-move-mode" class="hud-btn" type="button">Move Items</button>
+            <button id="btn-close-editor" class="hud-btn success" type="button">Done</button>
+          </div>
+        </div>
+
+        <nav class="editor-tabs">
+          <button class="tab-btn active" data-tab="props" type="button">Props</button>
+          <button class="tab-btn" data-tab="floors" type="button">Floors</button>
+          <button class="tab-btn" data-tab="avatars" type="button">Avatars</button>
+          <button class="tab-btn" data-tab="room" type="button">Room</button>
+        </nav>
+
+        <div id="editor-notice" class="editor-notice hidden"></div>
+        <div id="editor-content" class="editor-content"></div>
+      </div>
+    </div>
+
+    <!-- Room Browser Modal -->
+    <div id="rooms-modal" class="modal-backdrop hidden">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Visit Rooms</h2>
+            <span class="catalog-sub">+25 🪙 once/day per new room</span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-random-room" class="hud-btn send-btn" type="button">Random</button>
+            <button id="btn-close-rooms" class="hud-btn" type="button">Close</button>
+          </div>
+        </div>
+
+        <form id="code-join-form" class="chat-form" autocomplete="off">
+          <input
+            id="room-code-input"
+            class="room-name-input"
+            type="text"
+            maxlength="8"
+            placeholder="Enter room code (e.g. A1B2C3)..."
+          />
+          <button class="hud-btn send-btn" type="submit">Join Code</button>
+        </form>
+
+        <div id="rooms-notice" class="editor-notice hidden"></div>
+        <div id="rooms-list" class="editor-content"></div>
+      </div>
+    </div>
+
+    <!-- Host Settings & Moderation Modal -->
+    <div id="mod-modal" class="modal-backdrop hidden">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Settings &amp; Moderation</h2>
+            <span id="my-room-code-pill" class="pill">Code: ----</span>
+          </div>
+          <button id="btn-close-mod" class="hud-btn success" type="button">Done</button>
+        </div>
+
+        <div id="mod-notice" class="editor-notice hidden"></div>
+        <div id="mod-content" class="editor-content"></div>
+      </div>
+    </div>
+
+    <!-- Slot Machine Modal -->
+    <div id="slots-modal" class="modal-backdrop hidden">
+      <div class="slots-card">
+        <div class="panel-header">
+          <h2>🎰 Grimy Slots</h2>
+          <button id="btn-close-slots" class="hud-btn" type="button">Close</button>
+        </div>
+
+        <div class="reels">
+          <div id="reel-0" class="reel">🐀</div>
+          <div id="reel-1" class="reel">🍺</div>
+          <div id="reel-2" class="reel">🎸</div>
+        </div>
+
+        <div id="slots-status" class="slots-status">Pick a bet and spin!</div>
+
+        <div class="bet-row">
+          <button class="bet-btn active" data-bet="10" type="button">10 🪙</button>
+          <button class="bet-btn" data-bet="25" type="button">25 🪙</button>
+          <button class="bet-btn" data-bet="50" type="button">50 🪙</button>
+        </div>
+
+        <div class="slots-controls">
+          <button id="btn-spin" class="hud-btn spin-btn" type="button">SPIN</button>
+          <button id="btn-free-coins" class="hud-btn hidden" type="button">Broke? +50 🪙</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portrait blocker (mobile only) -->
+    <div id="rotate-overlay">
+      <div class="rotate-card">
+        <div class="rotate-icon">📱↻</div>
+        <h2>Rotate to Landscape</h2>
+        <p>Turn your device sideways to play Grimy Rooms.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
