@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Grimy Rooms</title>
-  <script type="module" crossorigin src="./assets/index-CL2mB0-b.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D1Unm0X3.css">
+  <script type="module" crossorigin src="./assets/index-BqDOZTgM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcEusWNA.css">
 </head>
 <body>
   <div id="app">
@@ -33,6 +33,23 @@
 
         <button id="btn-rooms" class="bar-btn" type="button">Rooms</button>
         <button id="btn-home" class="bar-btn success hidden" type="button">My Room</button>
+		<div class="bar-card">
+          <div id="room-title" class="bar-room-name">Grimy Pad</div>
+          <div class="bar-meta">
+            <span>F<strong id="floor-label">1/1</strong></span>
+            <span>👥<strong id="online-count">1</strong></span>
+            <span>❤️<strong id="like-count">0</strong></span>
+          </div>
+        </div>
+
+        <div class="bar-currencies">
+          <div class="bar-stat coins">🪙 <span id="coin-count">200</span></div>
+          <div class="bar-stat bucks">💵 <span id="buck-count">0</span></div>
+        </div>
+
+        <button id="btn-rooms" class="bar-btn" type="button">Rooms</button>
+        <button id="btn-home" class="bar-btn success hidden" type="button">My Room</button>
+        <button id="btn-like-room" class="bar-btn like-btn hidden" type="button">🤍 Like Pad</button>
         <button id="btn-edit" class="bar-btn" type="button">Customize</button>
         <button id="btn-store" class="bar-btn bucks-btn" type="button">Bucks Store</button>
         <button id="btn-mod" class="bar-btn" type="button">Settings</button>
@@ -62,9 +79,30 @@
 
       <!-- Right-Side Collapsible Chat -->
       <div id="chat-dock" class="chat-dock">
-        <button id="btn-toggle-chat" class="chat-toggle-btn" type="button">
-          Hide Chat <span id="chat-unread" class="unread-dot hidden"></span>
-        </button>
+        <!-- Right-Side Quick Emotes + Collapsible Chat -->
+      <div id="chat-dock" class="chat-dock">
+        <div class="chat-dock-controls">
+          <div id="emote-bar" class="emote-bar" aria-label="Quick emotes">
+            <button class="emote-btn" data-emote="🤘" type="button">🤘</button>
+            <button class="emote-btn" data-emote="💀" type="button">💀</button>
+            <button class="emote-btn" data-emote="😂" type="button">😂</button>
+            <button class="emote-btn" data-emote="🔥" type="button">🔥</button>
+            <button class="emote-btn" data-emote="💸" type="button">💸</button>
+            <button class="emote-btn" data-emote="❤️" type="button">❤️</button>
+          </div>
+          <button id="btn-toggle-chat" class="chat-toggle-btn" type="button">
+            Hide Chat <span id="chat-unread" class="unread-dot hidden"></span>
+          </button>
+        </div>
+
+        <section id="chat-body" class="chat-body">
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input id="chat-input" type="text" maxlength="120" placeholder="Type message..." />
+            <button type="submit" class="hud-btn send-btn">Send</button>
+          </form>
+        </section>
+      </div>
 
         <section id="chat-body" class="chat-body">
           <div id="chat-log" class="chat-log" aria-live="polite"></div>
