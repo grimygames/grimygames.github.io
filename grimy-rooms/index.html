@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Grimy Rooms</title>
-  <script type="module" crossorigin src="./assets/index-B_5F3bOf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DunZAQuZ.css">
+  <script type="module" crossorigin src="./assets/index-Di3d2Ieu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D1Unm0X3.css">
 </head>
 <body>
   <div id="app">
@@ -210,6 +210,34 @@
         </div>
 
         <button id="btn-spin-roulette" class="hud-btn spin-btn" type="button">SPIN WHEEL</button>
+      </div>
+    </div>
+	
+	<!-- Arcade Runner Modal -->
+    <div id="arcade-modal" class="modal-backdrop hidden">
+      <div class="arcade-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>🕹️ Trash Jump</h2>
+            <span class="pill coins">🪙 <span id="arcade-coin-count">200</span></span>
+          </div>
+          <button id="btn-exit-arcade" class="hud-btn danger" type="button">Exit</button>
+        </div>
+
+        <div class="arcade-hud-row">
+          <span id="arcade-lives" class="arcade-lives">❤️❤️❤️</span>
+          <span class="arcade-stat">Earned: <strong id="arcade-earned">+0 🪙</strong></span>
+          <span class="arcade-stat">Best: <strong id="arcade-best">0s</strong></span>
+        </div>
+
+        <canvas id="arcade-canvas" class="arcade-canvas" width="640" height="240"></canvas>
+
+        <div id="arcade-status" class="slots-status">10 🪙 to play • Survive to earn 1 🪙/sec!</div>
+
+        <div class="arcade-controls">
+          <button id="btn-play-arcade" class="hud-btn send-btn" type="button">Play (10 🪙)</button>
+          <button id="btn-jump-arcade" class="hud-btn success hidden" type="button">JUMP!</button>
+        </div>
       </div>
     </div>
 
