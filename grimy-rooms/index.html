@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Grimy Rooms</title>
-  <script type="module" crossorigin src="./assets/index-BqDOZTgM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CcEusWNA.css">
+  <script type="module" crossorigin src="./assets/index-DPc5Oq4H.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CCZ7N7Rc.css">
 </head>
 <body>
   <div id="app">
@@ -40,6 +40,10 @@
         <button id="btn-mod" class="bar-btn" type="button">Settings</button>
         <button id="btn-mute" class="bar-btn" type="button">🔊 Sound</button>
         <button id="btn-fullscreen" class="bar-btn" type="button">Fullscreen</button>
+		<button id="btn-mod" class="bar-btn" type="button">Settings</button>
+        <button id="btn-voice" class="bar-btn" type="button">🎙️ Voice Off</button>
+        <button id="btn-voice-mic" class="bar-btn hidden" type="button">🎤 Mic On</button>
+        <button id="btn-mute" class="bar-btn" type="button">🔊 Sound</button>
       </div>
 
       <!-- Arrange Mode Stack -->
@@ -161,9 +165,9 @@
       </div>
     </div>
 
-    <!-- Slot Machine Modal -->
+<!-- Slot Machine Modal -->
     <div id="slots-modal" class="modal-backdrop hidden">
-      <div class="slots-card">
+      <div class="minigame-card slots-card">
         <div class="panel-header">
           <div class="panel-title-group">
             <h2>🎰 Slots</h2>
@@ -172,30 +176,34 @@
           <button id="btn-close-slots" class="hud-btn" type="button">Close</button>
         </div>
 
-        <div class="reels">
-          <div id="reel-0" class="reel">🐀</div>
-          <div id="reel-1" class="reel">🍺</div>
-          <div id="reel-2" class="reel">🎸</div>
-        </div>
+        <div class="minigame-body">
+          <div class="minigame-stage">
+            <div class="reels">
+              <div id="reel-0" class="reel">🐀</div>
+              <div id="reel-1" class="reel">🍺</div>
+              <div id="reel-2" class="reel">🎸</div>
+            </div>
+            <div id="slots-status" class="slots-status">Pick a bet and spin!</div>
+          </div>
 
-        <div id="slots-status" class="slots-status">Pick a bet and spin!</div>
-
-        <div class="bet-row">
-          <button class="bet-btn active" data-bet="10" type="button">10 🪙</button>
-          <button class="bet-btn" data-bet="25" type="button">25 🪙</button>
-          <button class="bet-btn" data-bet="50" type="button">50 🪙</button>
-        </div>
-
-        <div class="slots-controls">
-          <button id="btn-spin" class="hud-btn spin-btn" type="button">SPIN</button>
-          <button id="btn-free-coins" class="hud-btn hidden" type="button">Broke? +50 🪙</button>
+          <div class="minigame-controls">
+            <div class="bet-row">
+              <button class="bet-btn active" data-bet="10" type="button">10 🪙</button>
+              <button class="bet-btn" data-bet="25" type="button">25 🪙</button>
+              <button class="bet-btn" data-bet="50" type="button">50 🪙</button>
+            </div>
+            <div class="slots-controls">
+              <button id="btn-spin" class="hud-btn spin-btn" type="button">SPIN</button>
+              <button id="btn-free-coins" class="hud-btn hidden" type="button">+50 🪙</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Roulette Table Modal -->
     <div id="roulette-modal" class="modal-backdrop hidden">
-      <div class="slots-card">
+      <div class="minigame-card roulette-card">
         <div class="panel-header">
           <div class="panel-title-group">
             <h2>🎡 Roulette</h2>
@@ -204,25 +212,31 @@
           <button id="btn-close-roulette" class="hud-btn" type="button">Close</button>
         </div>
 
-        <div id="roulette-wheel" class="roulette-wheel green">0</div>
-        <div id="roulette-status" class="slots-status">Pick your bet and spin!</div>
+        <div class="minigame-body">
+          <div class="minigame-stage">
+            <div id="roulette-wheel" class="roulette-wheel green">0</div>
+            <div id="roulette-status" class="slots-status">Pick your bet and spin!</div>
+          </div>
 
-        <div class="roulette-picks">
-          <button class="pick-btn red active" data-pick="red" type="button">RED (2x)</button>
-          <button class="pick-btn black" data-pick="black" type="button">BLACK (2x)</button>
-          <button class="pick-btn" data-pick="even" type="button">EVEN (2x)</button>
-          <button class="pick-btn" data-pick="odd" type="button">ODD (2x)</button>
-          <button class="pick-btn green" data-pick="green" type="button">GREEN 0 (36x)</button>
+          <div class="minigame-controls">
+            <div class="roulette-picks">
+              <button class="pick-btn red active" data-pick="red" type="button">RED (2x)</button>
+              <button class="pick-btn black" data-pick="black" type="button">BLACK (2x)</button>
+              <button class="pick-btn" data-pick="even" type="button">EVEN (2x)</button>
+              <button class="pick-btn" data-pick="odd" type="button">ODD (2x)</button>
+              <button class="pick-btn green" data-pick="green" type="button">GREEN 0 (36x)</button>
+            </div>
+
+            <div class="bet-row four-cols">
+              <button class="rbet-btn active" data-rbet="10" type="button">10 🪙</button>
+              <button class="rbet-btn" data-rbet="25" type="button">25 🪙</button>
+              <button class="rbet-btn" data-rbet="50" type="button">50 🪙</button>
+              <button class="rbet-btn" data-rbet="100" type="button">100 🪙</button>
+            </div>
+
+            <button id="btn-spin-roulette" class="hud-btn spin-btn" type="button">SPIN WHEEL</button>
+          </div>
         </div>
-
-        <div class="bet-row four-cols">
-          <button class="rbet-btn active" data-rbet="10" type="button">10 🪙</button>
-          <button class="rbet-btn" data-rbet="25" type="button">25 🪙</button>
-          <button class="rbet-btn" data-rbet="50" type="button">50 🪙</button>
-          <button class="rbet-btn" data-rbet="100" type="button">100 🪙</button>
-        </div>
-
-        <button id="btn-spin-roulette" class="hud-btn spin-btn" type="button">SPIN WHEEL</button>
       </div>
     </div>
 
@@ -234,22 +248,24 @@
             <h2>🕹️ Trash Jump</h2>
             <span class="pill coins">🪙 <span id="arcade-coin-count">200</span></span>
           </div>
+          <div class="arcade-hud-row">
+            <span id="arcade-lives" class="arcade-lives">❤️❤️❤️</span>
+            <span class="arcade-stat">Earned: <strong id="arcade-earned">+0 🪙</strong></span>
+            <span class="arcade-stat">Best: <strong id="arcade-best">0s</strong></span>
+          </div>
           <button id="btn-exit-arcade" class="hud-btn danger" type="button">Exit</button>
         </div>
 
-        <div class="arcade-hud-row">
-          <span id="arcade-lives" class="arcade-lives">❤️❤️❤️</span>
-          <span class="arcade-stat">Earned: <strong id="arcade-earned">+0 🪙</strong></span>
-          <span class="arcade-stat">Best: <strong id="arcade-best">0s</strong></span>
+        <div class="arcade-canvas-wrap">
+          <canvas id="arcade-canvas" class="arcade-canvas" width="640" height="240"></canvas>
         </div>
 
-        <canvas id="arcade-canvas" class="arcade-canvas" width="640" height="240"></canvas>
-
-        <div id="arcade-status" class="slots-status">10 🪙 to play • Survive to earn 1 🪙/sec!</div>
-
-        <div class="arcade-controls">
-          <button id="btn-play-arcade" class="hud-btn send-btn" type="button">Play (10 🪙)</button>
-          <button id="btn-jump-arcade" class="hud-btn success hidden" type="button">JUMP!</button>
+        <div class="arcade-footer">
+          <div id="arcade-status" class="slots-status">10 🪙 to play • Survive to earn 1 🪙/sec!</div>
+          <div class="arcade-controls">
+            <button id="btn-play-arcade" class="hud-btn send-btn" type="button">Play (10 🪙)</button>
+            <button id="btn-jump-arcade" class="hud-btn success hidden" type="button">JUMP!</button>
+          </div>
         </div>
       </div>
     </div>
