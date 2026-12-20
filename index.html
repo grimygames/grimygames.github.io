@@ -1,606 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="GRIMYGAMES.COM - Games, Art, Video & Design that make the internet even more slimy.">
-	<meta name="author" content="Daniel Lee Kennedy">
-	<meta name="keywords" content="GRIMYGAMES.COM, Games, Art, Video, Design, indie games, nsfw, lewd, fun, rebel">
-	
-	<title>GRIMYGAMES.COM</title>
-	
-	<link rel="icon" type="image/x-icon" href="img/favicon.ico">
-	<link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
-
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-NDV1ZE33D4"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-		gtag('config', 'G-NDV1ZE33D4');
-		gtag('config', 'UA-100847479-3');
-	</script>
-
-	<!-- Bootstrap Core CSS -->
-	<link href="css/bootstrap.min.css" rel="stylesheet">
-	<!-- Custom CSS -->
-	<link href="css/shop-homepage.css" rel="stylesheet">
-	<link href="css/animate.css" rel="stylesheet">
-	<link href="css/custom01.css" rel="stylesheet">
-	<!-- Fonts -->
-	<link href="https://fonts.googleapis.com/css?family=Raleway:900&display=swap" rel="stylesheet">
-	<!-- Lightbox -->
-	<link href="css/lightbox.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Grimy Rooms</title>
+  <script type="module" crossorigin src="./assets/index-DPc5Oq4H.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CCZ7N7Rc.css">
 </head>
+<body>
+  <div id="app">
+    <!-- Uniform Left Control Bar -->
+    <aside id="left-bar" class="left-bar">
+      <!-- Normal Play Stack -->
+      <div id="play-sidebar" class="bar-stack">
+        <div class="bar-card">
+          <div id="room-title" class="bar-room-name">Grimy Pad</div>
+          <div class="bar-meta">
+            <span>F<strong id="floor-label">1/1</strong></span>
+            <span>👥<strong id="online-count">1</strong></span>
+            <span>❤️<strong id="like-count">0</strong></span>
+          </div>
+        </div>
 
-<body style="background-color: black;">
-	<!-- Page Content -->
-	<div class="container">
-		<div class="container mainContainer">
-			<div onclick="topFunction()" id="myBtn" title="Go to top"></div>
+        <div class="bar-currencies">
+          <div class="bar-stat coins">🪙 <span id="coin-count">200</span></div>
+          <div class="bar-stat bucks">💵 <span id="buck-count">0</span></div>
+        </div>
 
-			<!-------------------------- DESKTOP --------------------------------------------->
-			<div class="container-fluid desktop">
-				<div class="row portfolio allContent content">
+        <button id="btn-rooms" class="bar-btn" type="button">Rooms</button>
+        <button id="btn-home" class="bar-btn success hidden" type="button">My Room</button>
+        <button id="btn-like-room" class="bar-btn like-btn hidden" type="button">🤍 Like Pad</button>
+        <button id="btn-edit" class="bar-btn" type="button">Customize</button>
+        <button id="btn-store" class="bar-btn bucks-btn" type="button">Bucks Store</button>
+        <button id="btn-mod" class="bar-btn" type="button">Settings</button>
+        <button id="btn-mute" class="bar-btn" type="button">🔊 Sound</button>
+        <button id="btn-fullscreen" class="bar-btn" type="button">Fullscreen</button>
+		<button id="btn-mod" class="bar-btn" type="button">Settings</button>
+        <button id="btn-voice" class="bar-btn" type="button">🎙️ Voice Off</button>
+        <button id="btn-voice-mic" class="bar-btn hidden" type="button">🎤 Mic On</button>
+        <button id="btn-mute" class="bar-btn" type="button">🔊 Sound</button>
+      </div>
 
-					<!-- TOP HEADER ROW -->
-					<div class="row" style="padding-top: 50px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;">
+      <!-- Arrange Mode Stack -->
+      <div id="arrange-sidebar" class="bar-stack hidden">
+        <div class="bar-card">
+          <div class="bar-room-name">Arrange Mode</div>
+          <div id="arrange-hint" class="bar-meta">Drag a prop</div>
+        </div>
 
-						<!-- LEFT: MAIN LOGO -->
-						<div class="col-sm-4" style="text-align: center; padding-bottom: 20px;">
-							<a href="https://grimygames.com/">
-								<img style="width:100%; max-width: 400px; margin:auto;" class="iconHov" id="fromTop" src="img/banners/mographic-banner.png" alt="Grimygames.com logo">
-							</a>
-						</div>
+        <button id="btn-open-catalog" class="bar-btn send-btn" type="button">+ Catalog</button>
+        <button id="btn-layer-prop" class="bar-btn" type="button" disabled>Layer: Back</button>
+        <button id="btn-flip-prop" class="bar-btn" type="button" disabled>Flip Prop</button>
+        <button id="btn-delete-prop" class="bar-btn danger" type="button" disabled>Delete</button>
+        <button id="btn-done-arrange" class="bar-btn success" type="button">Done</button>
+      </div>
+    </aside>
 
-						<!-- MIDDLE: SOCIAL AREA -->
-						<div class="col-sm-4" style="text-align: center; padding-bottom: 20px;">
-							<div>
-								<a href="https://picarto.tv/GrimyGames/profile" class="list-group-item Portfolio picarto-link" id="BounceUp" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/picarto.png" style="width:56px;" alt="Picarto">
-									<div class="live-indicator offline">● Offline</div>
-									<div class="live-indicator online">● LIVE NOW</div>
-								</a>
-							</div>
-							<div>
-								<a href="https://discord.gg/9ZCM2GCG" class="list-group-item Portfolio" id="BounceUp1" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/discord.png" style="width:56px;" alt="Discord">
-								</a>
-								<a href="https://subscribestar.adult/grimygames-com" class="list-group-item Portfolio" id="BounceUp2" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/substar.png" style="width:56px;" alt="SubscribeStar">
-								</a>
-								<a href="https://patreon.com/user?u=95775202" class="list-group-item Portfolio" id="BounceUp3" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/patreon.png" style="width:56px;" alt="Patreon">
-								</a>
-								<a href="https://ko-fi.com/grimygames#" class="list-group-item Portfolio" id="BounceUp4" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/ko-fi.png" style="width:56px;" alt="Ko-fi">
-								</a>
-							</div>
-							<div>
-								<a href="https://www.tiktok.com/@grimygames" class="list-group-item Portfolio" id="BounceUp5" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/tiktok.png" style="width:56px;" alt="TikTok">
-								</a>
-								<a href="https://www.youtube.com/channel/UC9JOzFtaai9ikGZojB7FkIw" class="list-group-item Portfolio" id="BounceUp6" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/youtube.png" style="width:56px;" alt="YouTube">
-								</a>
-								<a href="https://twitter.com/grimygames" class="list-group-item Portfolio" id="BounceUp7" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/x.png" style="width:56px;" alt="X">
-								</a>
-								<a href="https://bsky.app/profile/grimygames.com" class="list-group-item Portfolio" id="BounceUp8" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/bluesky.png" style="width:56px;" alt="Bluesky">
-								</a>
-								<a href="https://www.instagram.com/grimygames" class="list-group-item Portfolio" id="BounceUp9" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/instagram.png" style="width:56px;" alt="Instagram">
-								</a>
-							</div>
-						</div>
+    <!-- Main Game Stage (Canvas + Bottom-Right Emotes & Chat) -->
+    <main id="stage-wrap" class="stage-wrap">
+      <div id="game-container"></div>
 
-						<!-- RIGHT: DUMPSTER DIVE LOGO -->
-						<div class="col-sm-4" style="text-align: center; padding-bottom: 20px;">
-							<div style="max-width: 300px; margin: 0 auto;">
-								<a href="https://grimygames.itch.io/super-dumpster-dive" target="_blank" rel="noopener noreferrer">
-									<img class="iconHov" src="img/logoStatic.png" style="width: 100%; border-radius: 4px;" alt="Super Dumpster Dive Pre-Alpha">
-								</a>
-								<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 16px; margin-top: 10px;">
-									<strong>Super Dumpster Dive</strong><br>
-									Play the pre-alpha build now on itch.io!
-								</p>
-							</div>
-						</div>
+      <!-- Right-Side Quick Emotes + Collapsible Chat -->
+      <div id="chat-dock" class="chat-dock">
+        <div class="chat-dock-controls">
+          <div id="emote-bar" class="emote-bar" aria-label="Quick emotes">
+            <button class="emote-btn" data-emote="🤘" type="button">🤘</button>
+            <button class="emote-btn" data-emote="💀" type="button">💀</button>
+            <button class="emote-btn" data-emote="😂" type="button">😂</button>
+            <button class="emote-btn" data-emote="🔥" type="button">🔥</button>
+            <button class="emote-btn" data-emote="💸" type="button">💸</button>
+            <button class="emote-btn" data-emote="❤️" type="button">❤️</button>
+          </div>
+          <button id="btn-toggle-chat" class="chat-toggle-btn" type="button">
+            Hide Chat <span id="chat-unread" class="unread-dot hidden"></span>
+          </button>
+        </div>
 
-					</div>
+        <section id="chat-body" class="chat-body">
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input id="chat-input" type="text" maxlength="120" placeholder="Type message..." />
+            <button type="submit" class="hud-btn send-btn">Send</button>
+          </form>
+        </section>
+      </div>
+    </main>
 
-					<!-- SIDE-BY-SIDE 300x250 GAMES ROW (DESKTOP) -->
-					<div style="display: flex; justify-content: center; align-items: flex-start; gap: 40px; flex-wrap: wrap; margin: 15px auto;">
+    <!-- Customize Room Modal -->
+    <div id="editor-modal" class="modal-backdrop hidden">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Customize Room</h2>
+            <span class="pill coins">🪙 <span id="editor-coin-count">200</span></span>
+            <span class="pill bucks">💵 <span id="editor-buck-count">0</span></span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-move-mode" class="hud-btn" type="button">Move Items</button>
+            <button id="btn-close-editor" class="hud-btn success" type="button">Done</button>
+          </div>
+        </div>
 
-						<!-- 1. Sketchy Stomp! Embed + Description -->
-						<div style="width: 300px; text-align: center;">
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong><em>Sketchy Stomp! <br> Made with Google Gemini.</em></strong>
-							</p>
-							<div style="width: 300px; height: 250px; overflow: hidden; background: #111;">
-								<iframe
-									class="game-iframe desktop-game"
-									data-src="crush-game.html"
-									width="300"
-									height="250"
-									frameborder="0"
-									scrolling="no"
-									title="Sketchy Stomp!"
-									style="border: none; display: block; margin: 0 auto;">
-								</iframe>
-							</div>
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong>How to play:</strong> Tap to stomp on the cans but watch out for nails and other sharp objects!
-							</p>
-						</div>
+        <nav class="editor-tabs five-tabs">
+          <button class="tab-btn active" data-tab="props" type="button">Props</button>
+          <button class="tab-btn" data-tab="floors" type="button">Floors</button>
+          <button class="tab-btn" data-tab="avatars" type="button">Avatars</button>
+          <button class="tab-btn" data-tab="rooms" type="button">Expand</button>
+          <button class="tab-btn" data-tab="store" type="button">Store 💵</button>
+        </nav>
 
-						<!-- 2. Molotov World! Embed + Description -->
-						<div style="width: 300px; text-align: center;">
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong><em>Molotov World! <br> Made with Google Gemini.</em></strong>
-							</p>
-							<div style="width: 300px; height: 250px; overflow: hidden; background: #111;">
-								<iframe
-									class="game-iframe desktop-game"
-									data-src="bottle-game.html"
-									width="300"
-									height="250"
-									frameborder="0"
-									scrolling="no"
-									title="Molotov World!"
-									style="border: none; display: block; margin: 0 auto;">
-								</iframe>
-							</div>
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong>How to play:</strong> Tap to pour the Gas into the bottle and stop in between the lines to gain a point for adding another Molotov to the world!
-							</p>
-						</div>
+        <div id="editor-notice" class="editor-notice hidden"></div>
+        <div id="editor-content" class="editor-content"></div>
+      </div>
+    </div>
 
-						<!-- 3. Graffiti Cigarette! Embed + Description -->
-						<div style="width: 300px; text-align: center;">
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong><em>Graffiti Cigarette! <br> Made with Google Gemini.</em></strong>
-							</p>
-							<div style="width: 300px; height: 250px; overflow: hidden; background: #111;">
-								<iframe
-									class="game-iframe desktop-game"
-									data-src="graffiti-game.html"
-									width="300"
-									height="250"
-									frameborder="0"
-									scrolling="no"
-									title="Graffiti Cigarette!"
-									style="border: none; display: block; margin: 0 auto;">
-								</iframe>
-							</div>
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong>How to play:</strong> Do some graffiti on your smoke break! Pick your colors, nozzles, drips, and slap-tag stickers to bomb 5 different spots, upload your own custom PNGs in the menu, and click the camera to save your tag!
-							</p>
-						</div>
+    <!-- Room Browser Modal -->
+    <div id="rooms-modal" class="modal-backdrop hidden">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Visit Rooms</h2>
+            <span class="catalog-sub">+25 🪙 once/day per new room</span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-random-room" class="hud-btn send-btn" type="button">Random</button>
+            <button id="btn-close-rooms" class="hud-btn" type="button">Close</button>
+          </div>
+        </div>
 
-					</div>
+        <form id="code-join-form" class="chat-form" autocomplete="off">
+          <input
+            id="room-code-input"
+            class="room-name-input"
+            type="text"
+            maxlength="8"
+            placeholder="Enter room code (e.g. A1B2C3)..."
+          />
+          <button class="hud-btn send-btn" type="submit">Join Code</button>
+        </form>
 
-					<div class="row">
-						<div class="col-sm-12" style="padding-top: 10px; text-align: center;">
-							<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 18px; letter-spacing: 1px; line-height: 1.5; width:100%; margin: 0 auto;" id="fromBottom">
-								🎮🎨🎥 🔞 Games and art that make the internet even more slimy.
-							</p>
-						</div>
-					</div>
+        <div id="rooms-notice" class="editor-notice hidden"></div>
+        <div id="rooms-list" class="editor-content"></div>
+      </div>
+    </div>
 
-					<hr>
+    <!-- Host Settings & Moderation Modal -->
+    <div id="mod-modal" class="modal-backdrop hidden">
+      <div class="editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Settings &amp; Moderation</h2>
+            <span id="my-room-code-pill" class="pill">Code: ----</span>
+          </div>
+          <button id="btn-close-mod" class="hud-btn success" type="button">Done</button>
+        </div>
 
-					<div class="row">
-						<div class="col-sm-12" style="padding-top: 5px; padding-left: 180px;">
+        <div id="mod-notice" class="editor-notice hidden"></div>
+        <div id="mod-content" class="editor-content"></div>
+      </div>
+    </div>
 
-							<div class="iconHov" style="float: left; width: 256px; margin-left: 25px; text-align: center;">
-								<a href="https://grimygames.itch.io/panties-on-my-face" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="float: none; display: block; padding: 0; margin-bottom: 5px; border: none;">
-									<img src="img/thumb/pomf.png" style="width:100%;" alt="Panties On My Face">
-								</a>
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4;">
-									<strong>Panties On My Face</strong><br>
-									Satisfy your dirty panties fetish by stealing them from the ladies dorm.
-								</p>
-							</div>
+<!-- Slot Machine Modal -->
+    <div id="slots-modal" class="modal-backdrop hidden">
+      <div class="minigame-card slots-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>🎰 Slots</h2>
+            <span class="pill coins">🪙 <span id="slots-coin-count">200</span></span>
+          </div>
+          <button id="btn-close-slots" class="hud-btn" type="button">Close</button>
+        </div>
 
-							<div class="iconHov" style="float: left; width: 256px; margin-left: 25px; text-align: center;">
-								<a href="https://grimygames.itch.io/give-em-the-skete-d" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="float: none; display: block; padding: 0; margin-bottom: 5px; border: none;">
-									<img src="img/thumb/sketed.png" style="width:100%;" alt="Give 'Em The Skete-D">
-								</a>
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4;">
-									<strong>Give 'Em The Skete-D</strong><br>
-									Score as Skete Davidson!
-								</p>
-							</div>
+        <div class="minigame-body">
+          <div class="minigame-stage">
+            <div class="reels">
+              <div id="reel-0" class="reel">🐀</div>
+              <div id="reel-1" class="reel">🍺</div>
+              <div id="reel-2" class="reel">🎸</div>
+            </div>
+            <div id="slots-status" class="slots-status">Pick a bet and spin!</div>
+          </div>
 
-							<div class="iconHov" style="float: left; width: 256px; margin-left: 25px; text-align: center;">
-								<a href="https://gamejolt.com/games/HAIL/663483" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="float: none; display: block; padding: 0; margin-bottom: 5px; border: none;">
-									<img src="img/thumb/hail.png" style="width:100%;" alt="HAIL">
-								</a>
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4;">
-									<strong>HAIL</strong><br>
-									Do their bidding?
-								</p>
-							</div>
+          <div class="minigame-controls">
+            <div class="bet-row">
+              <button class="bet-btn active" data-bet="10" type="button">10 🪙</button>
+              <button class="bet-btn" data-bet="25" type="button">25 🪙</button>
+              <button class="bet-btn" data-bet="50" type="button">50 🪙</button>
+            </div>
+            <div class="slots-controls">
+              <button id="btn-spin" class="hud-btn spin-btn" type="button">SPIN</button>
+              <button id="btn-free-coins" class="hud-btn hidden" type="button">+50 🪙</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-						</div>
-					</div>
+    <!-- Roulette Table Modal -->
+    <div id="roulette-modal" class="modal-backdrop hidden">
+      <div class="minigame-card roulette-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>🎡 Roulette</h2>
+            <span class="pill coins">🪙 <span id="roulette-coin-count">200</span></span>
+          </div>
+          <button id="btn-close-roulette" class="hud-btn" type="button">Close</button>
+        </div>
 
-					<div class="row">
-						<div class="col-sm-12" style="padding-top: 25px; padding-left: 180px;">
+        <div class="minigame-body">
+          <div class="minigame-stage">
+            <div id="roulette-wheel" class="roulette-wheel green">0</div>
+            <div id="roulette-status" class="slots-status">Pick your bet and spin!</div>
+          </div>
 
-							<div class="iconHov" style="float: left; width: 256px; margin-left: 25px; text-align: center;">
-								<a href="https://grimygames.threadless.com/designs/grimygames-com-logo-white" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="float: none; display: block; padding: 0; margin-bottom: 5px; border: none;">
-									<img src="img/thumb/grimy-shirt.png" style="width:100%;" alt="GrimyGames.com Logo - White">
-								</a>
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4;">
-									<strong>GrimyGames.com Logo - White</strong><br>
-									Official GrimyGames.com branding.
-								</p>
-							</div>
+          <div class="minigame-controls">
+            <div class="roulette-picks">
+              <button class="pick-btn red active" data-pick="red" type="button">RED (2x)</button>
+              <button class="pick-btn black" data-pick="black" type="button">BLACK (2x)</button>
+              <button class="pick-btn" data-pick="even" type="button">EVEN (2x)</button>
+              <button class="pick-btn" data-pick="odd" type="button">ODD (2x)</button>
+              <button class="pick-btn green" data-pick="green" type="button">GREEN 0 (36x)</button>
+            </div>
 
-							<div class="iconHov" style="float: left; width: 256px; margin-left: 25px; text-align: center;">
-								<a href="https://grimygames.threadless.com/designs/rube-boy-baphomet" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="float: none; display: block; padding: 0; margin-bottom: 5px; border: none;">
-									<img src="img/thumb/rbbapho-shirt.png" style="width:100%;" alt="Rube Boy Baphomet">
-								</a>
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4;">
-									<strong>Rube Boy Baphomet</strong><br>
-									Skatanic Panic.
-								</p>
-							</div>
+            <div class="bet-row four-cols">
+              <button class="rbet-btn active" data-rbet="10" type="button">10 🪙</button>
+              <button class="rbet-btn" data-rbet="25" type="button">25 🪙</button>
+              <button class="rbet-btn" data-rbet="50" type="button">50 🪙</button>
+              <button class="rbet-btn" data-rbet="100" type="button">100 🪙</button>
+            </div>
 
-							<div class="iconHov" style="float: left; width: 256px; margin-left: 25px; text-align: center;">
-								<a href="https://grimygames.threadless.com/designs/smoking-purple-girl" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="float: none; display: block; padding: 0; margin-bottom: 5px; border: none;">
-									<img src="img/thumb/smokingPurpleGirl-shirt.png" style="width:100%;" alt="Smoking Purple Girl">
-								</a>
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4;">
-									<strong>Smoking Purple Girl</strong><br>
-									Hazy aesthetics.
-								</p>
-							</div>
+            <button id="btn-spin-roulette" class="hud-btn spin-btn" type="button">SPIN WHEEL</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-						</div>
-					</div>
+    <!-- Arcade Runner Modal -->
+    <div id="arcade-modal" class="modal-backdrop hidden">
+      <div class="arcade-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>🕹️ Trash Jump</h2>
+            <span class="pill coins">🪙 <span id="arcade-coin-count">200</span></span>
+          </div>
+          <div class="arcade-hud-row">
+            <span id="arcade-lives" class="arcade-lives">❤️❤️❤️</span>
+            <span class="arcade-stat">Earned: <strong id="arcade-earned">+0 🪙</strong></span>
+            <span class="arcade-stat">Best: <strong id="arcade-best">0s</strong></span>
+          </div>
+          <button id="btn-exit-arcade" class="hud-btn danger" type="button">Exit</button>
+        </div>
 
-					<div class="row">
-						<div class="col-sm-2" style="padding-top: 50px;"></div>
-						<div class="col-sm-8" style="padding-top: 50px;">
-							<a href="https://www.paypal.me/dirtydanny" target="_blank" rel="noopener noreferrer">
-								<img style="width:100%; margin:auto;" class="iconHov" src="img/download/money_button.png" alt="Donate via PayPal">
-							</a>
-						</div>
-						<div class="col-sm-2" style="padding-top: 50px;"></div>
-					</div>
-					<div style="padding-bottom: 150px;"></div>
-				</div>
-			</div>
+        <div class="arcade-canvas-wrap">
+          <canvas id="arcade-canvas" class="arcade-canvas" width="640" height="240"></canvas>
+        </div>
 
-			<!-------------------------- MOBILE --------------------------------------------->
-			<div class="mobile">
-				<div class="container-fluid mobile" style="background-color: black;">
-					<div class="row portfolio allContent content">
-						<div class="row">
-							<div class="col-sm-12" style="padding-top: 0px;">
-								<a href="https://grimygames.com/">
-									<img style="width:100%; margin:auto;" class="iconHov" src="img/banners/mographic-banner.png" alt="Grimygames.com logo">
-								</a>
-							</div>
-						</div>
+        <div class="arcade-footer">
+          <div id="arcade-status" class="slots-status">10 🪙 to play • Survive to earn 1 🪙/sec!</div>
+          <div class="arcade-controls">
+            <button id="btn-play-arcade" class="hud-btn send-btn" type="button">Play (10 🪙)</button>
+            <button id="btn-jump-arcade" class="hud-btn success hidden" type="button">JUMP!</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-						<div class="row">
-							<div class="col-sm-12" style="padding: 15px 20px; text-align: center;">
-								<div style="max-width: 280px; margin: 0 auto;">
-									<a href="https://grimygames.itch.io/super-dumpster-dive" target="_blank" rel="noopener noreferrer">
-										<img class="iconHov" src="img/logoStatic.png" style="width: 100%; border-radius: 4px;" alt="Super Dumpster Dive Pre-Alpha">
-									</a>
-									<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; margin-top: 10px;">
-										<strong>Super Dumpster Dive</strong><br>
-										Play the pre-alpha build now on itch.io!
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<div class="row" style="background-color: black; text-align: center; padding: 10px 0;">
-							<div>
-								<a href="https://picarto.tv/GrimyGames" class="list-group-item Portfolio picarto-link" id="BounceUp10" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; padding: 5px; background: transparent;">
-									<img class="iconHov" src="img/icon/picarto.png" style="width:56px;" alt="Picarto">
-									<div class="live-indicator offline">● Offline</div>
-									<div class="live-indicator online">● LIVE NOW</div>
-								</a>
-							</div>
-							<div>
-								<a href="https://discord.gg/9ZCM2GCG" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/discord.png" style="width:50px;" alt="Discord"></a>
-								<a href="https://subscribestar.adult/grimygames-com" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/substar.png" style="width:50px;" alt="SubscribeStar"></a>
-								<a href="https://patreon.com/user?u=95775202" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/patreon.png" style="width:50px;" alt="Patreon"></a>
-								<a href="https://ko-fi.com/grimygames#" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/ko-fi.png" style="width:50px;" alt="Ko-fi"></a>
-							</div>
-							<div>
-								<a href="https://www.tiktok.com/@grimygames" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/tiktok.png" style="width:50px;" alt="TikTok"></a>
-								<a href="https://www.youtube.com/channel/UC9JOzFtaai9ikGZojB7FkIw" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/youtube.png" style="width:50px;" alt="YouTube"></a>
-								<a href="https://twitter.com/grimygames" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/x.png" style="width:50px;" alt="X"></a>
-								<a href="https://bsky.app/profile/grimygames.com" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/bluesky.png" style="width:50px;" alt="Bluesky"></a>
-								<a href="https://www.instagram.com/grimygames" class="list-group-item Portfolio" target="_blank" rel="noopener noreferrer" style="display: inline-block; float: none; border: none; background: transparent; padding: 5px;"><img class="iconHov" src="img/icon/instagram.png" style="width:50px;" alt="Instagram"></a>
-							</div>
-						</div>
-
-						<!-- 1. Sketchy Stomp! Embed + Description (MOBILE) -->
-						<div style="width: 300px; margin: 15px auto; text-align: center;">
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong><em>Sketchy Stomp! <br> Made with Google Gemini.</em></strong>
-							</p>
-							<div style="width: 300px; height: 250px; overflow: hidden; background: #111;">
-								<iframe
-									class="game-iframe mobile-game"
-									data-src="crush-game.html"
-									width="300"
-									height="250"
-									frameborder="0"
-									scrolling="no"
-									title="Sketchy Stomp! Mobile"
-									style="border: none; display: block; margin: 0 auto;">
-								</iframe>
-							</div>
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong>How to play:</strong> Tap to stomp on the cans but watch out for nails and other sharp objects!
-							</p>
-						</div>
-
-						<!-- 2. Molotov World! Embed + Description (MOBILE) -->
-						<div style="width: 300px; margin: 15px auto; text-align: center;">
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong><em>Molotov World! <br> Made with Google Gemini.</em></strong>
-							</p>
-							<div style="width: 300px; height: 250px; overflow: hidden; background: #111;">
-								<iframe
-									class="game-iframe mobile-game"
-									data-src="bottle-game.html"
-									width="300"
-									height="250"
-									frameborder="0"
-									scrolling="no"
-									title="Molotov World! Mobile"
-									style="border: none; display: block; margin: 0 auto;">
-								</iframe>
-							</div>
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong>How to play:</strong> Tap to pour the Gas into the bottle and stop in between the lines to gain a point for adding another Molotov to the world!
-							</p>
-						</div>
-
-						<!-- 3. Graffiti Cigarette! Game Embed + Description (MOBILE) -->
-						<div style="width: 300px; margin: 25px auto 15px auto; text-align: center;">
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong><em>Graffiti Cigarette! <br> Made with Google Gemini.</em></strong>
-							</p>
-							<div style="width: 300px; height: 250px; overflow: hidden; background: #111;">
-								<iframe
-									class="game-iframe mobile-game"
-									data-src="graffiti-game.html"
-									width="300"
-									height="250"
-									frameborder="0"
-									scrolling="no"
-									title="Graffiti Cigarette! Mobile"
-									style="border: none; display: block; margin: 0 auto;">
-								</iframe>
-							</div>
-							<p style="color: grey; font-family: 'Raleway', sans-serif; font-size: 14px; line-height: 1.4; margin-top: 10px;">
-								<strong>How to play:</strong> Do some graffiti on your smoke break! Pick your colors, nozzles, drips, and slap-tag stickers to bomb 5 different spots, upload your own custom PNGs in the menu, and click the camera to save your tag!
-							</p>
-						</div>
-
-						<div class="row">
-							<div class="col-sm-12" style="padding: 5px 25px; text-align: center;">
-								<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 18px; letter-spacing: 1px; line-height: 1.5; width:100%;">
-									🎮🎨🎥 🔞 Games and art that make the internet even more slimy.
-								</p>
-							</div>
-						</div>
-						<hr>
-
-						<div class="row">
-							<div class="col-sm-12" style="text-align: center; padding: 0 20px;">
-								<div class="iconHov" style="margin-bottom: 30px;">
-									<a href="https://grimygames.itch.io/panties-on-my-face" target="_blank" rel="noopener noreferrer" style="display: block;">
-										<img src="img/thumb/pomf.png" style="width:256px; margin: auto;" alt="Panties On My Face">
-									</a>
-									<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; margin-top: 10px;">
-										<strong>Panties On My Face</strong><br>
-										Satisfy your dirty panties fetish by stealing them from the ladies dorm.
-									</p>
-								</div>
-
-								<div class="iconHov" style="margin-bottom: 30px;">
-									<a href="https://grimygames.itch.io/give-em-the-skete-d" target="_blank" rel="noopener noreferrer" style="display: block;">
-										<img src="img/thumb/sketed.png" style="width:256px; margin: auto;" alt="Give 'Em The Skete-D">
-									</a>
-									<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; margin-top: 10px;">
-										<strong>Give 'Em The Skete-D</strong><br>
-										Score as Skete Davidson!
-									</p>
-								</div>
-
-								<div class="iconHov" style="margin-bottom: 30px;">
-									<a href="https://gamejolt.com/games/HAIL/663483" target="_blank" rel="noopener noreferrer" style="display: block;">
-										<img src="img/thumb/hail.png" style="width:256px; margin: auto;" alt="HAIL">
-									</a>
-									<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px; margin-top: 10px;">
-										<strong>HAIL</strong><br>
-										Do their bidding?
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="col-sm-12" style="padding-top: 25px; text-align: center;">
-								<div style="width: 256px; margin: 0 auto 30px auto;">
-									<a href="https://grimygames.threadless.com/designs/grimygames-com-logo-white" target="_blank" rel="noopener noreferrer">
-										<img class="iconHov" src="img/thumb/grimy-shirt.png" style="width:100%;" alt="GrimyGames Logo">
-									</a>
-									<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px;">
-										<strong>GrimyGames Logo</strong><br>
-										Official branding.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="col-sm-12" style="padding-top: 25px; text-align: center;">
-								<div style="width: 256px; margin: 0 auto 30px auto;">
-									<a href="https://grimygames.threadless.com/designs/rube-boy-baphomet" target="_blank" rel="noopener noreferrer">
-										<img class="iconHov" src="img/thumb/rbbapho-shirt.png" style="width:100%;" alt="Rube Boy Baphomet">
-									</a>
-									<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px;">
-										<strong>Rube Boy Baphomet</strong><br>
-										Skatanic Panic.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="col-sm-12" style="padding-top: 25px; text-align: center;">
-								<div style="width: 256px; margin: 0 auto 30px auto;">
-									<a href="https://grimygames.threadless.com/designs/smoking-purple-girl" target="_blank" rel="noopener noreferrer">
-										<img class="iconHov" src="img/thumb/smokingPurpleGirl-shirt.png" style="width:100%;" alt="Smoking Girl Purple">
-									</a>
-									<p style="color:grey; font-family: 'Raleway', sans-serif; font-size: 14px;">
-										<strong>Smoking Girl Purple</strong><br>
-										Hazy aesthetics.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="col-sm-12" style="padding: 50px 20px;">
-								<a href="https://www.paypal.me/dirtydanny" target="_blank" rel="noopener noreferrer">
-									<img style="width:100%; max-width: 400px; margin:auto; display: block;" class="iconHov" src="img/download/money_button.png" alt="Donate via PayPal">
-								</a>
-							</div>
-						</div>
-
-					</div>
-				</div>
-			</div>
-
-		</div>
-	</div>
-	<!-- /.container -->
-
-	<!-- Footer -->
-	<footer class="footer mt-auto py-3 bg-light" style="position: sticky;">
-		<div class="container">
-			<p class="text-muted" style="margin-top:15px; margin-left:30px; text-align:center;">&copy; 2026 GRIMYGAMES.COM</p>
-		</div>
-	</footer>
-
-	<!-- Essential Scripts Only -->
-	<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-	<script src="js/bootstrap.min.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.17.0/TweenMax.min.js"></script>
-	<script src="js/custom.js"></script>
-	<script src="js/lightbox.js"></script>
-
-	<!-- Animations, Smart Iframe Loader & UI Interactions -->
-	<script>
-		// Only load the 3 games for the currently visible layout (Desktop OR Mobile), staggered so the CPU doesn't spike
-		function loadActiveGames() {
-			var isMobileVisible = $('.mobile').is(':visible');
-			var selector = isMobileVisible ? 'iframe.mobile-game' : 'iframe.desktop-game';
-
-			$(selector).each(function(index, iframe) {
-				if (!iframe.getAttribute('src')) {
-					setTimeout(function() {
-						iframe.setAttribute('src', iframe.getAttribute('data-src'));
-					}, index * 400);
-				}
-			});
-		}
-
-		$(document).ready(function() {
-			// Load only the 3 visible games after initial page animations start
-			setTimeout(loadActiveGames, 300);
-
-			// If window is resized across desktop/mobile breakpoint, load the other set if needed
-			$(window).on('resize', function() {
-				loadActiveGames();
-			});
-
-			// Entrance animations
-			TweenMax.staggerFrom("#BounceUp", 1, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp1", 1.1, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp2", 1.2, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp3", 1.4, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp4", 1.5, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp5", 1.6, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp6", 1.7, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp7", 1.8, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp8", 1.9, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp9", 2.0, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#BounceUp10", 2.1, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#fromBottom", 2.0, {opacity:0, y:200, ease:Back.easeOut}, 0.1);
-			TweenMax.staggerFrom("#fromTop", 2.0, {opacity:0, y:-100, ease:Back.easeOut}, 0.1);
-
-			$('.scale').hover(function() {
-				$(this).addClass('transition');
-			}, function() {
-				$('.scale').removeClass('transition');
-			});
-		});
-
-		// Scroll to top button
-		window.onscroll = function() {
-			scrollFunction();
-		};
-
-		function scrollFunction() {
-			var myBtn = document.getElementById("myBtn");
-			if (!myBtn) return;
-			if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-				myBtn.style.display = "block";
-			} else {
-				myBtn.style.display = "none";
-			}
-		}
-
-		function topFunction() {
-			$("body, html").animate({
-				scrollTop: 0
-			});
-		}
-	</script>
-
-	<!-- Picarto Live Status Check -->
-	<script>
-		async function checkManualStatus() {
-			if (window.location.protocol === 'file:') {
-				console.log("Running via file:// - skipping status.json fetch to avoid CORS error.");
-				return;
-			}
-			const statusUrl = `./status.json?t=${new Date().getTime()}`;
-
-			try {
-				const response = await fetch(statusUrl);
-				const data = await response.json();
-
-				if (data.isLive === true) {
-					const targets = document.querySelectorAll('.picarto-link');
-					targets.forEach(link => {
-						link.classList.add('is-live');
-					});
-				}
-			} catch (error) {
-				console.error("Status check error:", error);
-			}
-		}
-		document.addEventListener('DOMContentLoaded', checkManualStatus);
-	</script>
+    <!-- Portrait blocker (mobile only) -->
+    <div id="rotate-overlay">
+      <div class="rotate-card">
+        <div class="rotate-icon">📱↻</div>
+        <h2>Rotate to Landscape</h2>
+        <p>Turn your device sideways to play Grimy Rooms.</p>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
