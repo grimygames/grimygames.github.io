@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Grimy Rooms</title>
-  <script type="module" crossorigin src="./assets/index-DjdlMhOx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-A_ElZuMR.css">
+  <script type="module" crossorigin src="./assets/index-DolrJKfp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BcXEwZ6O.css">
 </head>
 <body>
   <div id="app">
@@ -270,6 +270,55 @@
     <!-- Streaming TV Modal -->
     <div id="tv-modal" class="modal-backdrop hidden">
       <div id="tv-card" class="tv-card">
+	  <!-- Streaming TV Modal (also morphs into live in-room mini-TV) -->
+    <div id="tv-modal" class="modal-backdrop hidden">
+      <div id="tv-card" class="tv-card">
+        <div id="tv-mini-bar" class="tv-mini-bar hidden">
+          <button id="btn-tv-mini-open" class="tv-mini-btn" type="button" title="Open TV Controls">📺</button>
+          <button id="btn-tv-mini-full" class="tv-mini-btn" type="button" title="Fullscreen">⛶</button>
+          <button id="btn-tv-mini-hide" class="tv-mini-btn danger" type="button" title="Hide TV for me">✕</button>
+        </div>
+
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>📺 Room TV</h2>
+            <span id="tv-queue-pill" class="pill">Queue: 0</span>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-tv-resync" class="hud-btn" type="button">Sync</button>
+            <button id="btn-tv-fullscreen" class="hud-btn" type="button">⛶ Fullscreen</button>
+            <button id="btn-close-tv" class="hud-btn danger" type="button">Close</button>
+          </div>
+        </div>
+
+        <div class="tv-screen-wrap">
+          <div id="tv-empty" class="tv-empty">Nothing playing right now.</div>
+          <iframe
+            id="tv-iframe"
+            class="tv-iframe hidden"
+            title="Grimy Rooms TV"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+
+        <div id="tv-host-controls" class="tv-host-controls hidden">
+          <form id="tv-form" class="chat-form" autocomplete="off">
+            <input
+              id="tv-url-input"
+              class="room-name-input"
+              type="text"
+              placeholder="Paste YouTube URL or video ID..."
+            />
+            <button class="hud-btn send-btn" type="submit">Play</button>
+            <button id="btn-tv-queue" class="hud-btn" type="button">+ Queue</button>
+            <button id="btn-tv-next" class="hud-btn" type="button">Next</button>
+            <button id="btn-tv-clear" class="hud-btn danger" type="button">Off</button>
+          </form>
+          <div id="tv-notice" class="editor-notice hidden"></div>
+        </div>
+      </div>
+    </div>
         <div class="panel-header">
           <div class="panel-title-group">
             <h2>📺 Room TV</h2>
